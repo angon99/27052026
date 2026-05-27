@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_355893728fdc82e72b6768d94ce5fec2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>7</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>4</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>26/05/2026</span>
+                <span style="font-weight: bold;">17</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">3</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Purépecha</span>
+                <span style="font-weight: bold;">3</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tlahuicas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Zapotecos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Yoreme</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Guarijío y Mayo</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 7 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 26/05/2026 a 26/05/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        17
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_355893728fdc82e72b6768d94ce5fec2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_355893728fdc82e72b6768d94ce5fec2 = L.map(
+                "map_355893728fdc82e72b6768d94ce5fec2",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_991a035b3c10015a0c4baf308a962ede = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_991a035b3c10015a0c4baf308a962ede.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_738b7a16f8c98eb326eb31f50b13c5f0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_738b7a16f8c98eb326eb31f50b13c5f0.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_31fa76e7f082d0ddafaeaa436f5f5739 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_928fb3d523afea5cde7480d1d88566e9 = L.circleMarker(
+                [18.5035001, -103.4768722],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_1b25d2adc3a2dc1e76e8bee8b8b7ef99 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b8407cc4cc4b6ad23078847ded46db71 = $(`<div id="html_b8407cc4cc4b6ad23078847ded46db71" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Hay bloqueos y enfrentamientos en Tecomán, Colima; se extienden a límites con Michoacán</strong><br>                 <small><strong>📌Lugar:</strong> Santa María Ostula, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Las autoridades de Colima confirmaron la muerte de dos presuntos delincuentes y dos elementos lesionados de la Fiscalía ...                 </p>                 <a href='https://lasillarota.com/estados/2026/5/25/hay-bloqueos-enfrentamientos-en-tecoman-colima-se-extienden-limites-con-michoacan-600962.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_1b25d2adc3a2dc1e76e8bee8b8b7ef99.setContent(html_b8407cc4cc4b6ad23078847ded46db71);
+            
+        
+
+        circle_marker_928fb3d523afea5cde7480d1d88566e9.bindPopup(popup_1b25d2adc3a2dc1e76e8bee8b8b7ef99)
+        ;
+
+        
+    
+    
+            circle_marker_928fb3d523afea5cde7480d1d88566e9.bindTooltip(
+                `<div>
+                     Nahuas - Hay bloqueos y enfrentamientos en Tecomán, Colima; se extienden a límites con Michoacán
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_78892620c1489ac7875b9d38ca40fcb6 = L.circleMarker(
+                [18.8652905, -99.0618808],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_bbc7196e63159597e9583682131175ca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6e466485306bc0ce99d1d0c53c852dba = $(`<div id="html_6e466485306bc0ce99d1d0c53c852dba" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Yautepec, un enclave estratégico del crimen organizado en Morelos: disputas entre cárteles y extorsión asfixian al municipio</strong><br>                 <small><strong>📌Lugar:</strong> Yautepec, Morelos</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Se consolidó como uno de los principales focos rojos de inseguridad en el estado de Morelos                 </p>                 <a href='https://lacronicademorelos.com/yautepec-un-enclave-estrategico-del-crimen-organizado-en-morelos-disputas-entre-carteles-y-extorsion-asfixian-al-municipio/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_bbc7196e63159597e9583682131175ca.setContent(html_6e466485306bc0ce99d1d0c53c852dba);
+            
+        
+
+        circle_marker_78892620c1489ac7875b9d38ca40fcb6.bindPopup(popup_bbc7196e63159597e9583682131175ca)
+        ;
+
+        
+    
+    
+            circle_marker_78892620c1489ac7875b9d38ca40fcb6.bindTooltip(
+                `<div>
+                     Nahuas - Yautepec, un enclave estratégico del crimen organizado en Morelos: disputas entre cárteles y extorsión asfixian al municipio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a97e4c14407f960e2a35d6ce1bdc6a4f = L.circleMarker(
+                [19.6289255, -101.9005968],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_09c5015f4fdb06e2fa20108bbaa2d779 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a38ee61792eb20b2fb2dc2e489dd946 = $(`<div id="html_4a38ee61792eb20b2fb2dc2e489dd946" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Instalan base interinstitucional para dar seguridad a comunidad purépecha de Sevina, Michoacán</strong><br>                 <small><strong>📌Lugar:</strong> Sevina, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     La tarde-noche de este lunes se instaló una base permanente de operaciones interinstitucionales en la comunidad de Sevin...                 </p>                 <a href='https://www.jornada.com.mx/noticia/2026/05/26/estados/instalan-base-interinstitucional-para-dar-seguridad-a-comunidad-purepecha-de-sevina-michoacan' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_09c5015f4fdb06e2fa20108bbaa2d779.setContent(html_4a38ee61792eb20b2fb2dc2e489dd946);
+            
+        
+
+        circle_marker_a97e4c14407f960e2a35d6ce1bdc6a4f.bindPopup(popup_09c5015f4fdb06e2fa20108bbaa2d779)
+        ;
+
+        
+    
+    
+            circle_marker_a97e4c14407f960e2a35d6ce1bdc6a4f.bindTooltip(
+                `<div>
+                     Purépecha - Instalan base interinstitucional para dar seguridad a comunidad purépecha de Sevina, Michoacán
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_513d5ad0ff62c046cf965fda76799f60 = L.circleMarker(
+                [17.505121, -99.0948058],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_a7d8fc6184ce31da3a40b7e6af8c440e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6ffb85f530fb2de1b0800fa7ceef3275 = $(`<div id="html_6ffb85f530fb2de1b0800fa7ceef3275" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Así vive la montaña de Guerrero bajo el asedio de Los Ardillos</strong><br>                 <small><strong>📌Lugar:</strong> Alcozacán, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Integrantes de la Comisión de los Pueblos Indígenas, la Policía Comunitaria y miembros de la Misión de Observación                 </p>                 <a href='https://elpais.com/mexico/2026-05-26/asi-vive-la-montana-de-guerrero-bajo-el-asedio-de-los-ardillos.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_a7d8fc6184ce31da3a40b7e6af8c440e.setContent(html_6ffb85f530fb2de1b0800fa7ceef3275);
+            
+        
+
+        circle_marker_513d5ad0ff62c046cf965fda76799f60.bindPopup(popup_a7d8fc6184ce31da3a40b7e6af8c440e)
+        ;
+
+        
+    
+    
+            circle_marker_513d5ad0ff62c046cf965fda76799f60.bindTooltip(
+                `<div>
+                     Nahuas - Así vive la montaña de Guerrero bajo el asedio de Los Ardillos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3885de5334c00de94c18f9181a8c908a = L.circleMarker(
+                [19.8458767, -102.0933206],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_be7199005d12ec8bf5eb037cc413826a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9dcce110f43218114c41502103bb028c = $(`<div id="html_9dcce110f43218114c41502103bb028c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Gobierno de Michoacán se reunirá con Acachuén para atender las demandas de seguridad</strong><br>                 <small><strong>📌Lugar:</strong> Acachuén, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     El próximo miércoles 27 de mayo, el Gobierno de Michoacán mantendrá una mesa de diálogo                 </p>                 <a href='https://oem.com.mx/elsoldezamora/local/gobierno-de-michoacan-se-reunira-con-acachuen-para-atender-las-demandas-de-seguridad-30193526' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_be7199005d12ec8bf5eb037cc413826a.setContent(html_9dcce110f43218114c41502103bb028c);
+            
+        
+
+        circle_marker_3885de5334c00de94c18f9181a8c908a.bindPopup(popup_be7199005d12ec8bf5eb037cc413826a)
+        ;
+
+        
+    
+    
+            circle_marker_3885de5334c00de94c18f9181a8c908a.bindTooltip(
+                `<div>
+                     Purépecha - Gobierno de Michoacán se reunirá con Acachuén para atender las demandas de seguridad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eb70337e48928288772bdd4af23b764 = L.circleMarker(
+                [19.7392995, -101.9758272],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_35030b22e275f4989f8e70ed00e4b40b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2541759bde417fc67e0cf788bf25c930 = $(`<div id="html_2541759bde417fc67e0cf788bf25c930" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Confirma FGE presencia de paramilitares colombianos en la Meseta Purépecha</strong><br>                 <small><strong>📌Lugar:</strong> Cherán, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     La Meseta Purépecha es una de las zonas de Michoacán con mayor atracción por parte del crimen organizado                 </p>                 <a href='https://mimorelia.com/confirma-fge-presencia-paramilitares-colombianos-la-meseta-purepecha-n5583430' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_35030b22e275f4989f8e70ed00e4b40b.setContent(html_2541759bde417fc67e0cf788bf25c930);
+            
+        
+
+        circle_marker_3eb70337e48928288772bdd4af23b764.bindPopup(popup_35030b22e275f4989f8e70ed00e4b40b)
+        ;
+
+        
+    
+    
+            circle_marker_3eb70337e48928288772bdd4af23b764.bindTooltip(
+                `<div>
+                     Purépecha - Confirma FGE presencia de paramilitares colombianos en la Meseta Purépecha
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce9331fefdf1df11afb0d3dfe195e74f = L.circleMarker(
+                [19.6546004, -101.2623797],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31fa76e7f082d0ddafaeaa436f5f5739);
+        
+    
+        var popup_10ab35b95fa013ccd1d1b9f7efaae159 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_459acd637c7dc04dcabb0a2c56c1c192 = $(`<div id="html_459acd637c7dc04dcabb0a2c56c1c192" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>¡Ante la represión gubernamental, la organización comunal Consejo Supremo Indígena de Michoacán</strong><br>                 <small><strong>📌Lugar:</strong> Morelia, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> CSIM</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Comunidades indígenas y afromexicanas de Michoacán a 26 de mayo de 2026. K´eri Kunkorhekua Iretecheri                 </p>                 <a href='https://www.congresonacionalindigena.org/2026/05/26/ante-la-represion-gubernamental-la-organizacion-comunalconsejo-supremo-indigena-de-michoacan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_10ab35b95fa013ccd1d1b9f7efaae159.setContent(html_459acd637c7dc04dcabb0a2c56c1c192);
+            
+        
+
+        circle_marker_ce9331fefdf1df11afb0d3dfe195e74f.bindPopup(popup_10ab35b95fa013ccd1d1b9f7efaae159)
+        ;
+
+        
+    
+    
+            circle_marker_ce9331fefdf1df11afb0d3dfe195e74f.bindTooltip(
+                `<div>
+                     CSIM - ¡Ante la represión gubernamental, la organización comunal Consejo Supremo Indígena de Michoacán
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_31fa76e7f082d0ddafaeaa436f5f5739.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_bda4c741e51c3b34a66edd4735b68445 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_bda4c741e51c3b34a66edd4735b68445.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_fcceb378962766d78701b69807490ea0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_144a7c78acc001db6e76b55fec8d5f7f = L.circleMarker(
+                [18.4989225, -99.1015285],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcceb378962766d78701b69807490ea0);
+        
+    
+        var popup_e43cf8897cd6fd989c8e5765a06c6d6e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b79e50467212bab636b164338889d29 = $(`<div id="html_8b79e50467212bab636b164338889d29" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pobladores Tlahuicas se manifiestan en Cuernavaca; solución en dos horas</strong><br>                 <small><strong>📌Lugar:</strong> Tlaquiltenango, Morelos</small><br>                 <small><strong>👥Pueblo:</strong> Tlahuicas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Más de 200 pobladores de Tlaquiltenango encabezados por el presidente municipal de este lugar                 </p>                 <a href='https://www.maseual.com.mx/web/2026/05/26/pobladores-tlahuicas-se-manifiestan-en-cuernavaca-solucion-en-dos-horas/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_e43cf8897cd6fd989c8e5765a06c6d6e.setContent(html_8b79e50467212bab636b164338889d29);
+            
+        
+
+        circle_marker_144a7c78acc001db6e76b55fec8d5f7f.bindPopup(popup_e43cf8897cd6fd989c8e5765a06c6d6e)
+        ;
+
+        
+    
+    
+            circle_marker_144a7c78acc001db6e76b55fec8d5f7f.bindTooltip(
+                `<div>
+                     Tlahuicas - Pobladores Tlahuicas se manifiestan en Cuernavaca; solución en dos horas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a6e38773034384410c0fd8111b88b73f = L.circleMarker(
+                [27.6437108, -110.2951831],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcceb378962766d78701b69807490ea0);
+        
+    
+        var popup_88a515987e21bfed6230ae757016e488 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8a0c9ac8501d0d8cc1fea96b7ca3d340 = $(`<div id="html_8a0c9ac8501d0d8cc1fea96b7ca3d340" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Indígenas protestan en Universidad del Pueblo Yaqui, en Sonora; exigen diálogo con el ministro de la SCJN, Hugo Aguilar</strong><br>                 <small><strong>📌Lugar:</strong> Vícam, Sonora</small><br>                 <small><strong>👥Pueblo:</strong> Guarijío y Mayo</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Representantes de las etnias Guarijío y Mayo se manifestaron este viernes en la Universidad del Pueblo Yaqui                 </p>                 <a href='https://dossierpolitico.com/2026/05/22/indigenas-protestan-en-universidad-del-pueblo-yaqui-en-sonora-exigen-dialogo-con-el-ministro-de-la-scjn-hugo-aguilar/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_88a515987e21bfed6230ae757016e488.setContent(html_8a0c9ac8501d0d8cc1fea96b7ca3d340);
+            
+        
+
+        circle_marker_a6e38773034384410c0fd8111b88b73f.bindPopup(popup_88a515987e21bfed6230ae757016e488)
+        ;
+
+        
+    
+    
+            circle_marker_a6e38773034384410c0fd8111b88b73f.bindTooltip(
+                `<div>
+                     Guarijío y Mayo - Indígenas protestan en Universidad del Pueblo Yaqui, en Sonora; exigen diálogo con el ministro de la SCJN, Hugo Aguilar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_10b240b01245c26f904dca6f59b51adf = L.circleMarker(
+                [22.042186, -103.738634],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcceb378962766d78701b69807490ea0);
+        
+    
+        var popup_d9a1df897b2f0f0dc54cf929d2ed8d13 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b81b343d29088162b07cac71e67b2f70 = $(`<div id="html_b81b343d29088162b07cac71e67b2f70" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidades indígenas en Jalisco viven entre amenazas, racismo y exclusión de programas sociales</strong><br>                 <small><strong>📌Lugar:</strong> San Lorenzo de Atzqueltán, Jalisco</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     La organización Red TDT informó que durante la Misión Civil de Observación                 </p>                 <a href='https://www.infobae.com/mexico/2026/05/26/comunidades-indigenas-en-jalisco-viven-entre-amenazas-racismo-y-exclusion-de-programas-sociales/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d9a1df897b2f0f0dc54cf929d2ed8d13.setContent(html_b81b343d29088162b07cac71e67b2f70);
+            
+        
+
+        circle_marker_10b240b01245c26f904dca6f59b51adf.bindPopup(popup_d9a1df897b2f0f0dc54cf929d2ed8d13)
+        ;
+
+        
+    
+    
+            circle_marker_10b240b01245c26f904dca6f59b51adf.bindTooltip(
+                `<div>
+                     Wixárika - Comunidades indígenas en Jalisco viven entre amenazas, racismo y exclusión de programas sociales
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_fcceb378962766d78701b69807490ea0.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_ed31feaf82e58b3325d9a2e206a24ee0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_ed31feaf82e58b3325d9a2e206a24ee0.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_05b59e0c08af7b62aef6165292c46312 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_05b59e0c08af7b62aef6165292c46312.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_1cd2bd3a17f6462543b69fdfce59d5de = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b68a1e5f9bec7ac7f6dd2764ad05b4aa = L.circleMarker(
+                [15.7914326, -96.4300667],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1cd2bd3a17f6462543b69fdfce59d5de);
+        
+    
+        var popup_2b96deca759171bbb8575b1dc93e69a1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7131037ac0a00658a540ddcc00012110 = $(`<div id="html_7131037ac0a00658a540ddcc00012110" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Cártel del despojo” y acumulación por desposesión en el Pacífico mexicano</strong><br>                 <small><strong>📌Lugar:</strong> San Pedro Pochutla, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapotecos</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Pobladores originarios de Santa María Huatulco y San Pedro Pochutla, Oaxaca                 </p>                 <a href='https://arainfo.org/cartel-del-despojo-y-acumulacion-por-desposesion-en-el-pacifico-mexicano/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_2b96deca759171bbb8575b1dc93e69a1.setContent(html_7131037ac0a00658a540ddcc00012110);
+            
+        
+
+        circle_marker_b68a1e5f9bec7ac7f6dd2764ad05b4aa.bindPopup(popup_2b96deca759171bbb8575b1dc93e69a1)
+        ;
+
+        
+    
+    
+            circle_marker_b68a1e5f9bec7ac7f6dd2764ad05b4aa.bindTooltip(
+                `<div>
+                     Zapotecos - Cártel del despojo” y acumulación por desposesión en el Pacífico mexicano
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d687dd39f60c75d8dcced2b501b7bec1 = L.circleMarker(
+                [19.6798745, -99.0552155],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1cd2bd3a17f6462543b69fdfce59d5de);
+        
+    
+        var popup_d22ccba1d868166528f6350f919e0ca9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b98412e6e80eda2bbe9a338610ee2165 = $(`<div id="html_b98412e6e80eda2bbe9a338610ee2165" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Mariela Gutiérrez exige defender territorio de Tecámac ante disputa con Tonanitla</strong><br>                 <small><strong>📌Lugar:</strong> Tonanitla, Estado de México</small><br>                 <small><strong>👥Pueblo:</strong> Nahua y Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     En la víspera de que el Congreso mexiquense resuelva el conflicto limítrofe entre Tecámac y Tonanitla                 </p>                 <a href='https://www.trespm.mx/edomex/mariela-gutierrez-exige-defender-territorio-de-tecamac-ante-disputa-con-tonanitla' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d22ccba1d868166528f6350f919e0ca9.setContent(html_b98412e6e80eda2bbe9a338610ee2165);
+            
+        
+
+        circle_marker_d687dd39f60c75d8dcced2b501b7bec1.bindPopup(popup_d22ccba1d868166528f6350f919e0ca9)
+        ;
+
+        
+    
+    
+            circle_marker_d687dd39f60c75d8dcced2b501b7bec1.bindTooltip(
+                `<div>
+                     Nahua y Otomí - Mariela Gutiérrez exige defender territorio de Tecámac ante disputa con Tonanitla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7bbb78c12361e4b459463eb17fde1d2 = L.circleMarker(
+                [16.9403229, -94.3589206],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1cd2bd3a17f6462543b69fdfce59d5de);
+        
+    
+        var popup_1f82145742202ec6ab0d6694c4a65ae9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_05ea86e3c30440279b68106d281b9ea5 = $(`<div id="html_05ea86e3c30440279b68106d281b9ea5" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Tras perder juicio agrario, comuneros de Santa María Chimalapas inician el brecheo de sus límites con Petapa</strong><br>                 <small><strong>📌Lugar:</strong> Santa María Chimalapa, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zoque</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Comuneros de Santa María Chimalapa iniciaron un “replanteo de brechas y mojoneras”                 </p>                 <a href='https://oaxaca.eluniversal.com.mx/municipios/tras-perder-juicio-agrario-comuneros-de-santa-maria-chimalapas-inician-el-brecheo-de-sus-limites-con-petapa/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_1f82145742202ec6ab0d6694c4a65ae9.setContent(html_05ea86e3c30440279b68106d281b9ea5);
+            
+        
+
+        circle_marker_e7bbb78c12361e4b459463eb17fde1d2.bindPopup(popup_1f82145742202ec6ab0d6694c4a65ae9)
+        ;
+
+        
+    
+    
+            circle_marker_e7bbb78c12361e4b459463eb17fde1d2.bindTooltip(
+                `<div>
+                     Zoque - Tras perder juicio agrario, comuneros de Santa María Chimalapas inician el brecheo de sus límites con Petapa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ddfe07e08b88ad70688f7dd7494654ab = L.circleMarker(
+                [16.3283036, -94.7288601],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1cd2bd3a17f6462543b69fdfce59d5de);
+        
+    
+        var popup_2629dc20c7d1654de01853b9c265bfc6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3b492cc13769e45963879c1c15755c89 = $(`<div id="html_3b492cc13769e45963879c1c15755c89" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Procuraduría Agraria suspende mesa de conciliación entre Chicapa de Castro y San Dionisio del Mar, Oaxaca</strong><br>                 <small><strong>📌Lugar:</strong> San Dionisio del Mar, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Ikoots</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     La Procuraduría Agraria (PA) suspendió sorpresivamente la instalación de la mesa de conciliación entre la comunidad zapo...                 </p>                 <a href='https://oaxaca.eluniversal.com.mx/municipios/procuraduria-agraria-suspende-mesa-de-conciliacion-entre-chicapa-de-castro-y-san-dionisio-del-mar-oaxaca/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_2629dc20c7d1654de01853b9c265bfc6.setContent(html_3b492cc13769e45963879c1c15755c89);
+            
+        
+
+        circle_marker_ddfe07e08b88ad70688f7dd7494654ab.bindPopup(popup_2629dc20c7d1654de01853b9c265bfc6)
+        ;
+
+        
+    
+    
+            circle_marker_ddfe07e08b88ad70688f7dd7494654ab.bindTooltip(
+                `<div>
+                     Ikoots - Procuraduría Agraria suspende mesa de conciliación entre Chicapa de Castro y San Dionisio del Mar, Oaxaca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_1cd2bd3a17f6462543b69fdfce59d5de.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_d3e1ace75cf0b4e502b53265fe221adb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_d3e1ace75cf0b4e502b53265fe221adb.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var feature_group_aca467fd6a183dd9ae8e23f3947329a9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e9836839146d5b534fc2eb6317aaa74b = L.circleMarker(
+                [24.786581, -107.4095288],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_aca467fd6a183dd9ae8e23f3947329a9);
+        
+    
+        var popup_271b56d97acbd95d0ca24e093d8a72a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d7977a2d51db0e30198a1d1153a9f305 = $(`<div id="html_d7977a2d51db0e30198a1d1153a9f305" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Sheinbaum ofrece diálogo ante oposición indígena a planta en Bahía de Ohuira</strong><br>                 <small><strong>📌Lugar:</strong> Bahía de Ohuira, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Yoreme</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Ante la inconformidad de algunas comunidades indígenas hacia el proyecto de una planta de amoniaco en la Bahía de Ohuira                 </p>                 <a href='https://www.jornada.com.mx/2026/05/26/estados/026n2est' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_271b56d97acbd95d0ca24e093d8a72a5.setContent(html_d7977a2d51db0e30198a1d1153a9f305);
+            
+        
+
+        circle_marker_e9836839146d5b534fc2eb6317aaa74b.bindPopup(popup_271b56d97acbd95d0ca24e093d8a72a5)
+        ;
+
+        
+    
+    
+            circle_marker_e9836839146d5b534fc2eb6317aaa74b.bindTooltip(
+                `<div>
+                     Yoreme - Sheinbaum ofrece diálogo ante oposición indígena a planta en Bahía de Ohuira
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_852629bc5a358ce742bb672460d4ff4c = L.circleMarker(
+                [23.1478487, -103.9648158],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_aca467fd6a183dd9ae8e23f3947329a9);
+        
+    
+        var popup_49fc368759d9d736576c823aa04b3a3e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4090a73ae97982505675c32b4bb222c6 = $(`<div id="html_4090a73ae97982505675c32b4bb222c6" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Avanza liberación de predios para presa Milpillas</strong><br>                 <small><strong>📌Lugar:</strong> Jiménez del Teúl, Zacatecas</small><br>                 <small><strong>👥Pueblo:</strong> Tepehuanes del sur</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     La secretaria del Agua y Medio Ambiente de Zacatecas, Susana Rodríguez Márquez                 </p>                 <a href='https://www.meganoticias.mx/cdmx/noticia/avanza-liberacion-de-predios-para-presa-milpillas/737274' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_49fc368759d9d736576c823aa04b3a3e.setContent(html_4090a73ae97982505675c32b4bb222c6);
+            
+        
+
+        circle_marker_852629bc5a358ce742bb672460d4ff4c.bindPopup(popup_49fc368759d9d736576c823aa04b3a3e)
+        ;
+
+        
+    
+    
+            circle_marker_852629bc5a358ce742bb672460d4ff4c.bindTooltip(
+                `<div>
+                     Tepehuanes del sur - Avanza liberación de predios para presa Milpillas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e750b085d2d1fcde1937efcaae432519 = L.circleMarker(
+                [20.865749, -89.578652],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_aca467fd6a183dd9ae8e23f3947329a9);
+        
+    
+        var popup_73307a0b1b3c0dbf277c02becbf0f458 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_415172f435936b75bd4fedfca1ad00b1 = $(`<div id="html_415172f435936b75bd4fedfca1ad00b1" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Profepa clausura actividades de desmonte en la Reserva Cuxtal</strong><br>                 <small><strong>📌Lugar:</strong> San Pedro Chimay, Yucatán</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/05/2026</small><br>                 <p style="font-size:11px;">                     Como parte de las acciones de inspección y vigilancia en el Área Natural Protegida Reserva Cuxtal                 </p>                 <a href='https://www.lajornadamaya.mx/yucatan/263404/profepa-clausura-actividades-de-desmonte-en-la-reserva-cuxtal-en-merida-yucatan' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_73307a0b1b3c0dbf277c02becbf0f458.setContent(html_415172f435936b75bd4fedfca1ad00b1);
+            
+        
+
+        circle_marker_e750b085d2d1fcde1937efcaae432519.bindPopup(popup_73307a0b1b3c0dbf277c02becbf0f458)
+        ;
+
+        
+    
+    
+            circle_marker_e750b085d2d1fcde1937efcaae432519.bindTooltip(
+                `<div>
+                     Mayas - Profepa clausura actividades de desmonte en la Reserva Cuxtal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_aca467fd6a183dd9ae8e23f3947329a9.addTo(map_355893728fdc82e72b6768d94ce5fec2);
+        
+    
+            var layer_control_2ff5bf01b541a3c72aeb721af48ded05_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_991a035b3c10015a0c4baf308a962ede,
+                },
+                overlays :  {
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_738b7a16f8c98eb326eb31f50b13c5f0,
+                    "Crimen organizado" : feature_group_31fa76e7f082d0ddafaeaa436f5f5739,
+                    "Electoral" : feature_group_bda4c741e51c3b34a66edd4735b68445,
+                    "Social" : feature_group_fcceb378962766d78701b69807490ea0,
+                    "Pol\u00edtico" : feature_group_ed31feaf82e58b3325d9a2e206a24ee0,
+                    "Religioso" : feature_group_05b59e0c08af7b62aef6165292c46312,
+                    "Agrario" : feature_group_1cd2bd3a17f6462543b69fdfce59d5de,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_d3e1ace75cf0b4e502b53265fe221adb,
+                    "Medioambiental" : feature_group_aca467fd6a183dd9ae8e23f3947329a9,
+                },
+            };
+            let layer_control_2ff5bf01b541a3c72aeb721af48ded05 = L.control.layers(
+                layer_control_2ff5bf01b541a3c72aeb721af48ded05_layers.base_layers,
+                layer_control_2ff5bf01b541a3c72aeb721af48ded05_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_355893728fdc82e72b6768d94ce5fec2);
+
+        
+    
+            map_355893728fdc82e72b6768d94ce5fec2.fitBounds(
+                [[18.4989225, -99.1015285], [15.7914326, -96.4300667], [18.5035001, -103.4768722], [18.8652905, -99.0618808], [19.6289255, -101.9005968], [24.786581, -107.4095288], [27.6437108, -110.2951831], [19.6798745, -99.0552155], [17.505121, -99.0948058], [19.8458767, -102.0933206], [16.9403229, -94.3589206], [19.7392995, -101.9758272], [23.1478487, -103.9648158], [22.042186, -103.738634], [20.865749, -89.578652], [19.6546004, -101.2623797], [16.3283036, -94.7288601]],
+                {}
+            );
+        
+</script>
+</html>
